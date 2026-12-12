@@ -1,6 +1,8 @@
 .hero {
-    height: calc(100vh - 56px);
+    min-height: calc(100vh - 56px);
+    min-height: calc(100svh - 56px);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
 }
 
@@ -18,6 +20,7 @@
 }
 
 .hero .large {
+    overflow-wrap: anywhere;
     font-size: 128px;
     color: var(--black-2);
     margin: 0;
@@ -29,6 +32,6 @@
         font-size: 16px;
     }
     .hero .large {
-        font-size: 84px;
+        font-size: min(84px, 21vw);
     }
 }

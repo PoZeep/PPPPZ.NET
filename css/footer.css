@@ -80,3 +80,27 @@ footer .color-scheme-toggle label input:checked+span {
     color: var(--white-txt-on-blue-bg);
     background-color: var(--blue);
 }
+
+footer .color-scheme-toggle label {
+    cursor: pointer;
+}
+
+footer .color-scheme-toggle input:focus-visible + span {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 12px;
+}
+
+#sitetime {
+    display: block;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    #sitetime {
+        margin-top: 16px;
+        font-size: 13px;
+    }
+}

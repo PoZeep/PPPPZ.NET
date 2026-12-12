@@ -9,7 +9,8 @@ nav {
     z-index: 1000;
     -webkit-backdrop-filter: var(--blur);
     backdrop-filter: var(--blur);
-    transition: height 0.8s cubic-bezier(0.86, 0, 0.07, 1);
+    max-height: 100vh;
+    overflow-y: auto;
 }
 
 nav>.inner {
@@ -59,18 +60,6 @@ nav .nav-item:hover, nav .nav-item:focus {
     color: var(--black-2);
 }
 
-@media screen and (max-width: 600px) {
-    nav .nav-item {
-        padding: 0 8px;
-    }
-}
-
-@media screen and (max-width: 400px) {
-    nav .nav-item {
-        padding: 0 4px;
-    }
-}
-
 nav .nav-item-home {
     display: none;
 }
@@ -84,12 +73,19 @@ nav .nav-item-icon {
     padding: 0;
 }
 
-nav .nav-item-github {
-    background-image: url(/theme-img/github-mark-dark.png);
+nav .nav-item-github, nav .nav-item-patreon {
+    vertical-align: top;
+    background: var(--black);
+    -webkit-mask: var(--icon) center / 24px no-repeat;
+    mask: var(--icon) center / 24px no-repeat;
 }
 
-nav .nav-item-patreon {
-    background-image: url(/theme-img/patreon-logo-black.png);
+.nav-item-github, .contact-icon.github {
+    --icon: url(/theme-img/github-mark-dark.png);
+}
+
+.nav-item-patreon, .contact-icon.bilibili {
+    --icon: url(/theme-img/patreon-logo-black.png);
 }
 
 nav .nav-item-codepen {
@@ -101,12 +97,6 @@ nav .nav-item-mastodon {
 }
 
 @media (prefers-color-scheme: dark) {
-    nav .nav-item-github {
-        background-image: url(/theme-img/github-mark-light.png);
-    }
-    nav .nav-item-patreon {
-        background-image: url(/theme-img/patreon-logo-white.png);
-    }
     nav .nav-item-codepen {
         background-image: url(https://blog.codepen.io/wp-content/uploads/2012/06/Button-Fill-White-Large.png);
     }
@@ -116,80 +106,52 @@ nav .nav-item-mastodon {
 }
 
 @media screen and (max-width: 600px) {
-    nav {
-        height: 48px;
-        overflow: hidden;
-    }
-    nav .title {
-        pointer-events: none;
-        display: inline-block;
-        transition: all 0.2s;
-        transition-delay: 0.6s;
-    }
     nav .nav-arrow {
-        display: inline-block;
-        margin-top: 8px;
-        width: 40px;
-        height: 30px;
-        float: right;
-    }
-    nav .nav-arrow::before, nav .nav-arrow::after {
-        content: '';
-        background-color: var(--nav-arrow);
         display: block;
         position: absolute;
-        top: 28px;
-        width: 12px;
-        height: 1px;
-        transition: transform 1s cubic-bezier(0.86, 0, 0.07, 1), transform-origin 1s cubic-bezier(0.86, 0, 0.07, 1), top 1s cubic-bezier(0.86, 0, 0.07, 1);
-    }
-    nav .nav-arrow::before {
-        transform-origin: 100% 100%;
-        transform: rotate(40deg) scaleY(1.5);
-        right: 50%;
-    }
-    nav .nav-arrow::after {
-        transform-origin: 0% 100%;
-        transform: rotate(-40deg) scaleY(1.5);
+        top: 0;
         left: 50%;
+        transform: translateX(-50%);
+        width: 48px;
+        height: 48px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
     }
-    nav .nav-items {
-        width: 100%;
-        float: none;
-        opacity: 0;
-        transition: all 0.8s cubic-bezier(0.86, 0, 0.07, 1);
-        transform: translate(0, -20%);
-    }
-    nav .nav-item {
-        pointer-events: none;
+
+    nav .nav-arrow::after {
+        content: '';
         display: block;
+        width: 11px;
+        height: 11px;
+        margin: 0 auto;
+        border: solid var(--nav-arrow);
+        border-width: 0 1.5px 1.5px 0;
+        transform: translateY(-3px) rotate(45deg);
+    }
+
+    nav.open .nav-arrow::after {
+        transform: translateY(3px) rotate(225deg);
+    }
+
+    nav .nav-items {
+        display: none;
+        float: none;
         text-align: left;
     }
-    nav .nav-item-icon {
-        float: left;
-        display: inline-block;
-    }
-    nav.open .title {
-        transform: translate(0, 8px);
-        opacity: 0;
-        transition-delay: 0s;
-    }
-    nav.open .nav-arrow::before, nav.open .nav-arrow::after {
-        top: 16px;
-    }
-    nav.open .nav-arrow::before {
-        transform-origin: 100% 0%;
-        transform: rotate(-40deg) scaleY(1.5);
-    }
-    nav.open .nav-arrow::after {
-        transform-origin: 0% 0%;
-        transform: rotate(40deg) scaleY(1.5);
-    }
-    nav.open .nav-item {
-        pointer-events: initial;
-    }
+
     nav.open .nav-items {
-        transform: translate(0, -0%);
-        opacity: 1;
+        display: block;
+    }
+
+    nav .nav-item {
+        display: block;
+        text-align: left;
+        padding: 0;
+    }
+
+    nav .nav-item-icon {
+        display: inline-block;
+        width: 44px;
     }
 }

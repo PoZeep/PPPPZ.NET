@@ -1,0 +1,376 @@
+.people {
+    max-width: 800px;
+    padding-block: clamp(44px, 6vw, 80px) 88px;
+    color: var(--card-title);
+}
+
+.people h1, .people h2, .people p, .people ul {
+    margin: 0;
+}
+
+.people ul {
+    list-style: none;
+    padding: 0;
+}
+
+.people h1 {
+    font-size: clamp(44px, 6vw, 68px);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.people h1 span {
+    font-size: .8em;
+    vertical-align: .06em;
+}
+
+.people h2 {
+    margin-bottom: 20px;
+    font-size: 25px;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+}
+
+.people section {
+    margin-top: 48px;
+    scroll-margin-top: 76px;
+}
+
+.people a:focus-visible, .friend-search:focus-within {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+}
+
+.people .people-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 20px 22px;
+    background: var(--card-bg);
+    color: var(--card-title);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-decoration: none;
+}
+
+.people-link::after {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    background: var(--grey);
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.people .people-link:is(:hover, :focus-visible) {
+    color: var(--link);
+    border-color: var(--white-2);
+}
+
+.people-link:is(:hover, :focus-visible)::after {
+    background: var(--link);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .people-link, .people-link::after, .friend-avatar img {
+        transition: color .2s, border-color .2s, background-color .2s, transform .3s;
+    }
+
+    .people-link:hover::after {
+        transform: translate(2px, -2px);
+    }
+
+    .people-link:hover img {
+        transform: scale(1.05);
+    }
+}
+
+/* Friends */
+.directory-header, .profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.friend-search {
+    position: relative;
+    color: var(--black-4);
+}
+
+.friend-search svg {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.friend-search, .friend-search input {
+    border-radius: 12px;
+}
+
+.friend-search input {
+    box-sizing: border-box;
+    width: 260px;
+    height: 42px;
+    border: 0;
+    padding: 0 12px 0 40px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--card-title);
+    background: var(--border-color);
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.friend-search input::placeholder, .search-status, .friend-note {
+    color: var(--black-4);
+}
+
+.search-status.has-results {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.search-status:not(:empty, .has-results) {
+    padding: 72px 0;
+    text-align: center;
+}
+
+/* A single list, with the separators following the visible search results. */
+.people .friend-list {
+    margin-top: clamp(24px, 4vw, 40px);
+    scroll-margin-top: 72px;
+    border-radius: 14px;
+    background: var(--card-bg);
+    box-shadow: inset 0 0 0 1px var(--border-color);
+}
+
+.friend-list .people-link {
+    border: 0;
+    background: transparent;
+    padding-block: 16px;
+}
+
+.friend-list li:not([hidden]) ~ li {
+    border-top: 1px solid var(--border-color);
+}
+
+.friend-list .people-link:focus-visible {
+    border-radius: 10px;
+    outline-offset: -2px;
+}
+
+.friend-avatar, .site-link img {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.friend-avatar {
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    color: var(--black-4);
+    background: var(--border-color);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.friend-avatar img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    background: var(--card-bg);
+}
+
+.friend-info {
+    min-width: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.friend-note {
+    display: block;
+    font-size: 15px;
+    margin-top: 5px;
+    line-height: 1.5;
+}
+
+.site-link {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    border-top: 1px solid var(--border-color);
+    padding: 32px 22px 0;
+}
+
+.site-link a {
+    margin-left: auto;
+    line-height: 44px;
+}
+
+/* About */
+.people.profile {
+    padding-block: clamp(52px, 8vw, 106px);
+}
+
+.profile-label {
+    text-transform: uppercase;
+    color: var(--black-4);
+    font-size: 18px;
+    font-weight: 300;
+}
+
+.profile h1 {
+    margin: 10px 0 16px;
+}
+
+.profile-bio {
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.profile-header img {
+    border-radius: 50%;
+    width: clamp(100px, 18vw, 164px);
+    height: auto;
+}
+
+.profile .affiliations {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 36px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 24px 0;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.affiliations span {
+    margin-left: 5px;
+    font-size: 15px;
+    color: var(--black-4);
+}
+
+.contact-list {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.contact-icon {
+    width: 26px;
+    height: 26px;
+    background: currentColor;
+}
+
+.contact-icon, .people-link::after {
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+@media (max-width: 760px) {
+    .people {
+        padding-bottom: 60px;
+    }
+
+    .people h2 {
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .people section {
+        margin-top: 36px;
+    }
+
+    .contact-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .people .people-link {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .friend-avatar, .site-link img {
+        width: 52px;
+        height: 52px;
+    }
+
+    .friend-info, .contact-list {
+        font-size: 17px;
+    }
+
+    .friend-note {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .directory-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .friend-search input {
+        width: 100%;
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .site-link {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 12px;
+        padding: 24px 16px 0;
+    }
+
+    .site-link img {
+        grid-row: span 2;
+    }
+
+    .site-link a {
+        margin-left: 0;
+        justify-self: start;
+    }
+
+    .profile-header {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .profile-label {
+        font-size: 15px;
+    }
+
+    .profile-bio {
+        font-size: 17px;
+    }
+
+    .profile-header img {
+        width: 24vw;
+    }
+
+    .profile .affiliations {
+        flex-direction: column;
+        margin-top: 28px;
+        padding: 20px 0;
+    }
+}

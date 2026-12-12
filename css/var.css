@@ -1,4 +1,12 @@
 body[data-color-scheme="auto"], body[data-color-scheme="light"] {
+    color-scheme: light;
+    --code-name: #22863a;
+    --code-attr: #005cc5;
+    --code-string: #032f62;
+    --code-symbol: #005cc5;
+    --code-built-in: #6f42c1;
+    --code-keyword: #c22d40;
+
     --white-opacity-8: rgba(255, 255, 255, .8);
     --white-1-opacity-8: rgba(229.5, 229.5, 229.5, .8);
     --white: #fff;
@@ -33,6 +41,14 @@ body[data-color-scheme="auto"], body[data-color-scheme="light"] {
 
 @media (prefers-color-scheme: dark) {
     body[data-color-scheme="auto"] {
+        color-scheme: dark;
+        --code-name: #7ee787;
+        --code-attr: #79c0ff;
+        --code-string: #a5d6ff;
+        --code-symbol: #79b8ff;
+        --code-built-in: #d2a8ff;
+        --code-keyword: #ff7b72;
+
         --white-opacity-8: rgba(0, 0, 0, .8);
         --white-1-opacity-8: rgba(25.5, 25.5, 25.5, .8);
         --white: #000;
@@ -57,7 +73,7 @@ body[data-color-scheme="auto"], body[data-color-scheme="light"] {
         --body-bg: #101010;
         --card-bg: #181818;
         --card-title: #cfcfda;
-        --card-time: #6e6e73;
+        --card-time: var(--black-4);
         --date-txt: #6e6e73;
 
         --nav-arrow: #e5e5ee;
@@ -65,6 +81,14 @@ body[data-color-scheme="auto"], body[data-color-scheme="light"] {
 }
 
 body[data-color-scheme="dark"] {
+    color-scheme: dark;
+    --code-name: #7ee787;
+    --code-attr: #79c0ff;
+    --code-string: #a5d6ff;
+    --code-symbol: #79b8ff;
+    --code-built-in: #d2a8ff;
+    --code-keyword: #ff7b72;
+
     --white-opacity-8: rgba(0, 0, 0, .8);
     --white-1-opacity-8: rgba(25.5, 25.5, 25.5, .8);
     --white: #000;
@@ -89,7 +113,7 @@ body[data-color-scheme="dark"] {
     --body-bg: #101010;
     --card-bg: #181818;
     --card-title: #cfcfda;
-    --card-time: #6e6e73;
+    --card-time: var(--black-4);
     --date-txt: #6e6e73;
 
     --nav-arrow: #e5e5ee;

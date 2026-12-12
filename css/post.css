@@ -4,10 +4,11 @@ body {
 
 .post {
     margin: 128px 0;
+    overflow-wrap: anywhere;
 }
 
 .meta .date {
-    color: var(--grey);
+    color: var(--black-4);
     font-weight: 600;
 }
 
@@ -83,63 +84,63 @@ body {
     margin: 64px auto;
 }
 
-.about h1 {
+.about h2 {
     margin: 0;
 }
 
-.center {
-    text-align: center;
+.post img, .post video, .post iframe {
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
-.hide{
-    display: none;
+.post img {
+    height: auto;
 }
 
-button {
-    border: 0;
-    margin: 20px;
-    text-transform: uppercase;
-    font-size: 20px;
-    font-weight: bold;
-    padding: 15px 50px;
-    border-radius: 50px;
-    color: white;
-    outline: none;
+.post pre, .post table {
+    overflow-wrap: normal;
+    overflow-x: auto;
+}
+
+.post .highlight pre, .post .highlight table {
+    overflow: visible;
+}
+
+@media (max-width: 600px) {
+    .post {
+        margin: 88px 0 64px;
+    }
+
+    .meta .title {
+        font-size: 34px;
+    }
+
+    .post .divider {
+        margin-block: 36px;
+    }
+}
+
+.post .missing-post, .post .missing-post .title {
+    color: var(--black-4);
+    text-decoration: none;
+}
+
+.missing-post::after {
+    content: "原文暂缺";
+    display: inline-block;
+    margin-left: .6em;
+    color: var(--black-4);
+    font-size: .8em;
+    font-weight: 400;
+}
+
+.post-list-item .missing-post {
     position: relative;
 }
-  
-button:before{
-    content: '';
-    display: block;
-    background: linear-gradient(to left, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.4) 50%);
-    background-size: 210% 100%;
-    background-position: right bottom;
-    height: 100%;
-    width: 100%;
+
+.post-list-item .missing-post::after {
     position: absolute;
-    top: 0;
-    bottom:0;
-    right:0;
-    left: 0;
-    border-radius: 50px;
-    transition: all 1s;
-    -webkit-transition: all 1s;
-}
-  
-.green {
-     background-image: linear-gradient(to right, #2d7235, #b5decc);
-     box-shadow: 0 4px 15px 0 rgba(79, 134, 97, 0.75);
-}
-  
-.purple {
-     background-image: linear-gradient(to right, #e2773d, #cea5a5);
-     box-shadow: 0 4px 15px 0 rgba(236, 116, 149, 0.75);
-}
-  
-.purple:hover:before {
-    background-position: left bottom;
-}
-  
-.green:hover:before {
-    background-position: left bottom;
+    bottom: 32px;
+    right: 24px;
+    font-size: 13px;
 }

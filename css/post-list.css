@@ -59,7 +59,7 @@
     line-height: 1.16667;
     font-weight: 700;
     letter-spacing: .009em;
-    max-height: 7em;
+    overflow-wrap: anywhere;
     color: var(--card-title);
     overflow: hidden;
 }
@@ -77,7 +77,7 @@
 
 .post-list-item .excerpt {
     font-size: 17px;
-    color: var(--black-1);
+    color: var(--black-2);
 }
 
 @media screen and (max-width: 800px) {
@@ -111,4 +111,14 @@
     padding: 6px 12px;
     border-radius: 32px;
     cursor: pointer;
+}
+
+.post-list-item > a {
+    display: block;
+    height: 100%;
+}
+
+.post-list-item > a:focus-visible {
+    outline-offset: -2px;
+    border-radius: inherit;
 }
