@@ -5,37 +5,21 @@ footer {
     user-select: none;
 }
 
-.inner {
-    max-width: 980px;
+footer .inner {
+    max-width: 800px;
     margin: auto;
     padding: 32px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px 20px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--black-4);
 }
 
 footer .links {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-}
-
-@media screen and (max-width: 600px) {
-    footer .links {
-        grid-template-columns: 1fr 1fr;
-    }
-}
-
-@media screen and (max-width: 400px) {
-    footer .links {
-        grid-template-columns: 1fr;
-    }
-}
-
-footer .group {
-    margin: 0;
-    margin-bottom: 16px;
-}
-
-footer .title {
-    margin: 0;
-    margin-bottom: 8px;
+    display: flex;
+    gap: 20px;
 }
 
 footer .item {
@@ -44,15 +28,16 @@ footer .item {
 }
 
 footer .color-scheme-toggle {
-    display: inline-block;
+    grid-area: 1 / 2;
+    justify-self: end;
     border-radius: 16px;
     border: 1px solid var(--blue);
     padding-bottom: 1px;
-    margin-top: 16px;
 }
 
 footer .color-scheme-toggle label {
     margin: 1px;
+    cursor: pointer;
 }
 
 footer .color-scheme-toggle label input {
@@ -81,10 +66,6 @@ footer .color-scheme-toggle label input:checked+span {
     background-color: var(--blue);
 }
 
-footer .color-scheme-toggle label {
-    cursor: pointer;
-}
-
 footer .color-scheme-toggle input:focus-visible + span {
     outline: 2px solid var(--link);
     outline-offset: 3px;
@@ -92,15 +73,21 @@ footer .color-scheme-toggle input:focus-visible + span {
 }
 
 #sitetime {
-    display: block;
-    text-align: center;
+    text-align: right;
     font-variant-numeric: tabular-nums;
     line-height: 1.6;
 }
 
 @media (max-width: 600px) {
     #sitetime {
-        margin-top: 16px;
         font-size: 13px;
+    }
+}
+
+@media (max-width: 500px) {
+    footer .inner {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
     }
 }

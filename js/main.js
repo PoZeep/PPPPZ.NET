@@ -57,7 +57,7 @@
         const days = Math.floor(seconds / 86400);
         const hours = Math.floor(seconds / 3600) % 24;
         const minutes = Math.floor(seconds / 60) % 60;
-        uptime.textContent = `我已运行 ${year - 2021} 年 ${days} 天 ${hours} 小时 ${minutes} 分钟 ${seconds % 60} 秒`;
+        uptime.textContent = `Online for ${year - 2021}y ${days}d ${hours}h ${minutes}m ${seconds % 60}s`;
     }
     updateUptime();
     setInterval(updateUptime, 1000);

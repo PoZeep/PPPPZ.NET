@@ -1,0 +1,107 @@
+@page {
+    size: A4;
+    margin: 16mm 18mm;
+}
+
+@media print {
+    html {
+        color-scheme: light;
+        background: white;
+    }
+
+    body[data-color-scheme] {
+        color-scheme: light;
+        --card-title: #151515;
+        --black-2: #282828;
+        --black-4: #505050;
+        --link: #18508b;
+        --border-color: #ccc;
+        background: white;
+        margin: 0;
+    }
+
+    #theme-nav, footer, .profile #contacts, .profile .print-cv,
+    .profile-header img, .facet-mark, .profile-bio, .paper-links span,
+    .cv-contributions a span, .cv-contributions button,
+    .paper-authors summary::after, .paper-authors p, iframe {
+        display: none;
+    }
+
+    .people.profile {
+        max-width: none;
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.4;
+    }
+
+    .profile .profile-header {
+        display: block;
+    }
+
+    .profile h1 {
+        font-size: 27pt;
+        margin-bottom: 7pt;
+    }
+
+    .profile .cv-bio, .profile .cv-address {
+        display: block;
+    }
+
+    .profile .cv-address {
+        margin-top: 4pt;
+    }
+
+    .profile #community p,
+    .profile .paper-meta, .profile .paper-list p, .profile .paper-list h3 small,
+    .profile .cv-period, .profile .cv-contributions {
+        font-size: 11pt;
+        line-height: 1.4;
+    }
+
+    .people.profile section {
+        margin-top: 16pt;
+        padding-top: 12pt;
+    }
+
+    .profile h2, .profile .section-header {
+        margin-bottom: 9pt;
+        font-size: 15pt;
+        break-after: avoid;
+    }
+
+    .profile h3 {
+        font-size: 11.5pt;
+        line-height: 1.35;
+        letter-spacing: normal;
+    }
+
+    .profile .cv-history, .profile .cv-honors {
+        display: block;
+    }
+
+    .profile section > ul > li + li {
+        margin-top: 9pt;
+    }
+
+    .cv-contributions li + li {
+        margin-top: 3pt;
+    }
+
+    .profile .paper-links a, .profile .paper-authors summary {
+        min-height: 0;
+        margin: 0;
+        line-height: inherit;
+    }
+
+    .profile li, .profile-header, .profile #honors, .profile #community {
+        break-inside: avoid;
+    }
+
+    .profile #honors {
+        break-after: avoid;
+    }
+
+    .profile li:first-child {
+        break-before: avoid;
+    }
+}

@@ -74,76 +74,55 @@
     </div>
 </nav>
 
-        <article class="post">
-    <div class="meta">
         
-        <div class="date" id="date">
-            
-            <span>January</span>
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            <span>31,</span>
-            <span>2022</span>
-        </div>
+<article class="post">
+    <header class="meta">
         
+        <time class="date" id="date" datetime="2022-01-31">
+            <svg class="facet-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path fill="#3454c7" d="m16 14 15 8-15 8-15-8Z"/>
+    <path fill="#228ef0" d="m16 8 15 8-15 8-15-8Z"/>
+    <path fill="#7dd9ff" d="m16 2 15 8-15 8L1 10Z"/>
+    <path fill="#5c77e5" fill-opacity=".38" d="m16 18 15-8v12l-15 8Z"/>
+</svg>
 
+            January 31, 2022
+        </time>
+        
         <h1 class="title">TEA-P.Z</h1>
-    </div>
+    </header>
 
-    <div class="divider"></div>
-
-    <div class="content">
+    <div class="content" lang="zh-CN">
         <p>先贴个我手打的源码</p>
 <h1 id="TEA"><a href="#TEA" class="headerlink" title="TEA"></a>TEA</h1><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> KEYLEN 4</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> PLEN 2</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> DELTA 0x9e3779b9</span></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> LUN 32</span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Encrypt</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> * v, <span class="type">unsigned</span> <span class="type">int</span> * k)</span>;</span><br><span class="line"><span class="type">void</span> <span class="title function_">Decrypt</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> * v, <span class="type">unsigned</span> <span class="type">int</span> * k)</span>;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">&#123;</span><br><span class="line">	<span class="type">unsigned</span> <span class="type">int</span> v[PLEN] = &#123; <span class="number">0x20210000</span>, <span class="number">0x1205</span> &#125;, k[KEYLEN] = &#123; <span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>, <span class="number">4</span> &#125;;</span><br><span class="line">	</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;Encrypt:&quot;</span>); </span><br><span class="line">	Encrypt(v, k);</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;0x%x, 0x%x&quot;</span>, v[<span class="number">0</span>], v[<span class="number">1</span>]); </span><br><span class="line">	</span><br><span class="line">	<span class="built_in">puts</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">	</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;Decrypt:&quot;</span>);</span><br><span class="line">	Decrypt(v, k);</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;0x%x, 0x%x&quot;</span>, v[<span class="number">0</span>], v[<span class="number">1</span>]);</span><br><span class="line">		</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>;	</span><br><span class="line">&#125; </span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Encrypt</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> * v, <span class="type">unsigned</span> <span class="type">int</span> * k)</span></span><br><span class="line">&#123;</span><br><span class="line">	<span class="type">unsigned</span> <span class="type">int</span> k0 = k[<span class="number">0</span>], k1 = k[<span class="number">1</span>], k2 = k[<span class="number">2</span>], k3 = k[<span class="number">3</span>];</span><br><span class="line">	<span class="type">unsigned</span> <span class="type">int</span> v0 = v[<span class="number">0</span>], v1 = v[<span class="number">1</span>];</span><br><span class="line">	<span class="type">unsigned</span> <span class="type">int</span> sum = <span class="number">0</span> * DELTA;</span><br><span class="line">	<span class="type">int</span> i;</span><br><span class="line">	</span><br><span class="line">	<span class="keyword">for</span> ( i = <span class="number">0</span>; i &lt; LUN; i++ )</span><br><span class="line">	&#123;</span><br><span class="line">		sum += DELTA;</span><br><span class="line">		v0 += ((v1 &lt;&lt; <span class="number">4</span>) + k0) ^ (v1 + sum) ^ ((v1 &gt;&gt; <span class="number">5</span>) + k1); </span><br><span class="line">		v1 += ((v0 &lt;&lt; <span class="number">4</span>) + k2) ^ (v0 + sum) ^ ((v0 &gt;&gt; <span class="number">5</span>) + k3);</span><br><span class="line">	&#125;</span><br><span class="line">	v[<span class="number">0</span>] = v0;</span><br><span class="line">	v[<span class="number">1</span>] = v1;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">Decrypt</span><span class="params">(<span class="type">unsigned</span> <span class="type">int</span> * v, <span class="type">unsigned</span> <span class="type">int</span> * k)</span></span><br><span class="line">&#123;</span><br><span class="line">	<span class="type">unsigned</span> <span class="type">int</span> k0 = k[<span class="number">0</span>], k1 = k[<span class="number">1</span>], k2 = k[<span class="number">2</span>], k3 = k[<span class="number">3</span>];</span><br><span class="line">	<span class="type">unsigned</span> <span class="type">int</span> v0 = v[<span class="number">0</span>], v1 = v[<span class="number">1</span>];</span><br><span class="line">	<span class="type">unsigned</span> <span class="type">int</span> sum = LUN * DELTA;</span><br><span class="line">	<span class="type">int</span> i;</span><br><span class="line">	</span><br><span class="line">	<span class="keyword">for</span> ( i = <span class="number">0</span>; i &lt; LUN; i++ )</span><br><span class="line">	&#123;</span><br><span class="line">		v1 -= ((v0 &lt;&lt; <span class="number">4</span>) + k2) ^ (v0 + sum) ^ ((v0 &gt;&gt; <span class="number">5</span>) + k3);</span><br><span class="line">		v0 -= ((v1 &lt;&lt; <span class="number">4</span>) + k0) ^ (v1 + sum) ^ ((v1 &gt;&gt; <span class="number">5</span>) + k1);</span><br><span class="line">		sum -= DELTA;</span><br><span class="line">	&#125;</span><br><span class="line">	v[<span class="number">0</span>] = v0;</span><br><span class="line">	v[<span class="number">1</span>] = v1;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 
     </div>
 
-    <div class="about">
-        <h2>About this Post</h2>
-        <p>This post is written by P.Z, licensed under <a
-                target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0">CC BY-NC 4.0</a>.</p>
-    </div>
+    <aside class="about" aria-label="About this Post">
+        This post is written by P.Z, licensed under <a
+            target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0">CC BY-NC 4.0</a>.
+    </aside>
 </article>
 
-        <footer>
+
+        <footer lang="en">
     <div class="inner">
         <div class="links">
             
-            <div class="group">
-                <h4 class="title">Blog</h4>
-                
-                <a href="/" class="item">Home</a>
-                
-                <a href="/Friends/Friends" class="item">Friends</a>
-                
-                <a href="/About/About" class="item">About</a>
-                
-            </div>
             
-            <div class="group">
-                <h4 class="title">Me</h4>
-                
-                <a target="_blank" rel="noopener" href="https://github.com/PoZeep" class="item">GitHub</a>
-                
-                <a target="_blank" rel="noopener" href="https://space.bilibili.com/39892350" class="item">BiliBili</a>
-                
-            </div>
+            
+            <a href="/" class="item">Home</a>
+            
+            <a href="/Friends/Friends" class="item">Friends</a>
+            
+            <a href="/About/About" class="item">About</a>
+            
+            
             
         </div>
-        <span>&copy; 2026 P.Z<br >Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
+        <span>&copy; 2026 P.Z · Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
         
-            <br>
             <div class="color-scheme-toggle" role="radiogroup" aria-label="Color scheme" id="theme-color-scheme-toggle">
                 <label>
                     <input type="radio" name="color-scheme" value="light">
@@ -159,8 +138,7 @@
                 </label>
             </div>
         
-        
-        <span id="sitetime" lang="zh-CN"></span>
+        <span id="sitetime"></span>
     </div>
 </footer>
 

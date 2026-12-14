@@ -1,123 +1,277 @@
-body {
-    background-color: var(--white);
-}
-
 .post {
-    margin: 128px 0;
+    --gutter: clamp(20px, 4vw, 32px);
+    --section-gap: clamp(32px, 5vw, 48px);
+    max-width: 736px;
+    margin: 0 auto;
+    padding: clamp(32px, 5vw, 64px) var(--gutter) clamp(52px, 7vw, 88px);
     overflow-wrap: anywhere;
 }
 
-.meta .date {
+.post > .meta {
+    padding-bottom: clamp(22px, 3vw, 32px);
+    margin-bottom: clamp(24px, 3.5vw, 36px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.post > .meta .date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: var(--black-4);
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 12px;
 }
 
-.meta .title {
-    font-size: 48px;
-    margin-top: 16px;
+.post .facet-mark {
+    width: 18px;
+    height: 18px;
 }
 
-.content {
-    font-size: 19px;
-    line-height: 1.4211;
-    font-weight: 400;
-    letter-spacing: .012em;
-}
-
-.content p, .content h1, .content h2, .content h3, .content h4, .content h5, .content h6, .meta .date, .content figure, .divider, .container, hr, .meta .title, .content blockquote, .content table, .content video, .content ul, .content ol, .about {
-    max-width: 800px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 0 16px;
-}
-
-.content p img, .content .block-large img {
-    border-radius: 10px;
-}
-
-.content .highlight {
-    overflow-x: auto;
-    overflow-y: hidden;
-    background-color: var(--body-bg);
-    border-radius: 15px;
-    max-width: calc(800px - 16px * 2);
-}
-
-@media screen and (max-width: 800px) {
-    .content .highlight {
-        border-radius: 0;
-    }
-}
-
-.content .highlight .gutter {
-    padding-right: 16px;
-}
-
-.content table, .content video {
-    display: block;
-}
-
-.content video {
-    max-width: 100%;
-    padding: 0;
-}
-
-.content ul, .content ol {
-    padding: 0 16px;
-    padding-left: 32px;
-    max-width: calc(800px - 16px * 2);
-}
-
-.content ul *, .content ol * {
-    padding: 0;
-}
-
-.content blockquote {
-    max-width: calc(800px - 16px * 2);
-    padding: 0 8px;
-}
-
-.about {
-    border-radius: 7px;
-    background-color: var(--body-bg);
-    padding: 16px;
-    margin: 64px auto;
-}
-
-.about h2 {
+.post > .meta .title {
     margin: 0;
+    color: var(--card-title);
+    font-size: clamp(30px, 4.4vw, 44px);
+    line-height: 1.25;
+    letter-spacing: -.025em;
+    text-wrap: balance;
 }
 
-.post img, .post video, .post iframe {
-    max-width: 100%;
-    box-sizing: border-box;
+/* Keep paragraph spacing independent of nested lists and directory cards. */
+.post > .content {
+    font-size: 18px;
+    line-height: 1.9;
+    letter-spacing: .012em;
+    line-break: strict;
 }
 
-.post img {
-    height: auto;
+.post > .content :where(p, ul, ol, blockquote, pre, figure) {
+    margin: 1.15em 0;
 }
 
-.post pre, .post table {
+.post > .content :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--card-title);
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -.012em;
+    text-wrap: pretty;
+    margin: 1.65em 0 .65em;
+}
+
+.post > .content h1 { font-size: 1.6em; }
+.post > .content h2 { font-size: 1.38em; }
+.post > .content h3 { font-size: 1.18em; }
+.post > .content :is(h4, h5, h6) { font-size: 1.04em; }
+
+.post > .content :is(h1, h2, h3, h4, h5, h6) + * {
+    margin-top: 0;
+}
+
+.post > .content > :first-child,
+.post > .content :is(blockquote, li) > :first-child {
+    margin-top: 0;
+}
+
+.post > .content > :last-child,
+.post > .content :is(blockquote, li) > :last-child {
+    margin-bottom: 0;
+}
+
+.post > .content hr {
+    margin: 2em 0;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--white-2) 30% 70%, transparent);
+}
+
+.post > .content hr + * {
+    margin-top: 0;
+}
+
+.post > .content :is(ul, ol) {
+    padding-inline-start: 1.6em;
+}
+
+.post > .content li + li {
+    margin-top: .45em;
+}
+
+.post > .content li > :is(ul, ol) {
+    margin-top: .4em;
+}
+
+.post > .content blockquote {
+    padding: .75em 1.1em;
+    background-color: var(--white-1-opacity-8);
+    border-inline-start: 3px solid var(--white-2);
+    border-radius: 0 10px 10px 0;
+    font-size: .96em;
+}
+
+.post :is(p, li, blockquote, .about) a[href]:not(.headerlink) {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: .22em;
+}
+
+.post :is(p, li, blockquote, .about) a[href]:hover {
+    text-decoration-color: currentColor;
+}
+
+.post > .content code {
+    font-size: .88em;
+    padding: .12em .32em;
+    border-radius: 5px;
+    background: var(--border-color);
+}
+
+.post > .content :is(pre, code) {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    tab-size: 4;
+}
+
+.post > .content :is(.highlight, pre, table) {
     overflow-wrap: normal;
     overflow-x: auto;
 }
 
-.post .highlight pre, .post .highlight table {
+.post > .content :where(.highlight, pre) {
+    padding: 16px 18px;
+    margin: 1.4em 0;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.65;
+    letter-spacing: normal;
+}
+
+.post > .content :is(.highlight table, .highlight pre, pre code) {
+    margin: 0;
     overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: inherit;
+}
+
+.post .highlight table {
+    border-spacing: 0;
+}
+
+.post .highlight td {
+    padding: 0;
+    vertical-align: top;
+}
+
+.post .highlight .gutter {
+    text-align: right;
+    padding-right: 16px;
+    border-right: 1px solid var(--border-color);
+    color: var(--black-4);
+}
+
+.post .highlight .code {
+    padding-left: 16px;
+}
+
+.post > .content table:not(.highlight table) {
+    display: block;
+    border-collapse: collapse;
+    font-size: .92em;
+}
+
+.post > .content table:not(.highlight table) :is(th, td) {
+    padding: .45em .9em;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Preserve the intrinsic size of small screenshots and fit portraits to the viewport. */
+.post :is(img, video, iframe) {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.post:not(.directory) > .content img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: min(80vh, 880px);
+    margin: .5em auto;
+    border-radius: 12px;
+    outline: 1px solid var(--border-color);
+    outline-offset: -1px;
+    box-shadow: 0 3px 14px rgb(0 0 0 / 6%);
+}
+
+.post .image-trigger {
+    display: block;
+    max-width: 100%;
+    width: fit-content;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    font: inherit;
+    margin: .5em auto;
+    cursor: zoom-in;
+}
+
+.post:not(.directory) .image-trigger img {
+    margin: 0;
+}
+
+.post .about {
+    border-top: 1px solid var(--border-color);
+    margin-top: var(--section-gap);
+    padding-top: 22px;
+    font-size: 14px;
+    color: var(--black-4);
+    line-height: 1.65;
 }
 
 @media (max-width: 600px) {
-    .post {
-        margin: 88px 0 64px;
+    .post > .content {
+        font-size: 17px;
+        line-height: 1.85;
     }
 
-    .meta .title {
-        font-size: 34px;
+    .post > .meta .date {
+        font-size: 14px;
     }
 
-    .post .divider {
-        margin-block: 36px;
+    .post > .content :where(.highlight, pre) {
+        padding: 12px;
+        font-size: 13px;
     }
+
+    .post .highlight .gutter {
+        padding-right: 10px;
+    }
+
+    .post .highlight .code {
+        padding-left: 10px;
+    }
+}
+
+/* The directory pages share the post template but have their own card layouts. */
+.post.directory {
+    max-width: 980px;
+}
+
+.directory .post-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.directory .card-grid {
+    padding: 0;
+}
+
+.directory .post-list, .directory .card-grid, .post .hbe {
+    line-height: normal;
+    letter-spacing: normal;
 }
 
 .post .missing-post, .post .missing-post .title {
@@ -143,4 +297,100 @@ body {
     bottom: 32px;
     right: 24px;
     font-size: 13px;
+}
+
+/* The full-size image scrolls inside the dialog, never on the article. */
+html:has(.image-viewer[open]) {
+    overflow: hidden;
+}
+
+.image-viewer {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.image-viewer::backdrop {
+    background: rgb(9 11 16 / 90%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.image-viewer button {
+    border: 0;
+    padding: 0;
+    color: white;
+}
+
+.image-viewer button:focus-visible {
+    outline-color: white;
+    outline-offset: -3px;
+}
+
+.viewer-close {
+    position: absolute;
+    z-index: 1;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    font-size: 30px;
+    line-height: 1;
+    border-radius: 50%;
+    background: rgb(50 52 58 / 86%);
+    cursor: pointer;
+}
+
+.viewer-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overscroll-behavior: contain;
+    overflow: auto;
+}
+
+.viewer-zoom {
+    flex: none;
+    margin: auto;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.viewer-zoom img {
+    display: block;
+    width: auto;
+    border-radius: 6px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 124px);
+    max-height: calc(100dvh - 124px);
+}
+
+.viewer-zoom[aria-pressed="true"] {
+    cursor: zoom-out;
+}
+
+.viewer-zoom[aria-pressed="true"] img {
+    border-radius: 0;
+    max-height: none;
+    max-width: none;
+    width: 100%;
+}
+
+@media print {
+    .image-viewer {
+        display: none;
+    }
+
+    .post > .content .highlight {
+        overflow: visible;
+    }
+
+    .post .highlight pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
 }

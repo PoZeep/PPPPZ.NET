@@ -74,36 +74,26 @@
     </div>
 </nav>
 
-        <article class="post">
-    <div class="meta">
         
-        <div class="date" id="date">
-            
-            
-            
-            <span>March</span>
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            <span>28,</span>
-            <span>2025</span>
-        </div>
+<article class="post">
+    <header class="meta">
         
+        <time class="date" id="date" datetime="2025-03-28">
+            <svg class="facet-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path fill="#3454c7" d="m16 14 15 8-15 8-15-8Z"/>
+    <path fill="#228ef0" d="m16 8 15 8-15 8-15-8Z"/>
+    <path fill="#7dd9ff" d="m16 2 15 8-15 8L1 10Z"/>
+    <path fill="#5c77e5" fill-opacity=".38" d="m16 18 15-8v12l-15 8Z"/>
+</svg>
 
-        <h1 class="title">2025 March</h1>
-    </div>
+            March 28, 2025
+        </time>
+        
+        <h1 class="title" id="2025-March">2025 March</h1>
+    </header>
 
-    <div class="divider"></div>
-
-    <div class="content">
-        <h1 id="2025-March"><a href="#2025-March" class="headerlink" title="2025 March"></a>2025 March</h1><h2 id="2-27-3-6"><a href="#2-27-3-6" class="headerlink" title="2.27 ~ 3.6"></a>2.27 ~ 3.6</h2><p>抛去过往的一切学习习惯，专注于一点，倒也是十分轻松，仿佛回到当初学习逆向的时光，整理过往的成堆的笔记与代码，才发现过往也是很认真的努力，一直以来都在否定过去的自己吧，因为以前真的学太慢了，感觉慢到已经是无效学习了，与我一起学习的伙伴们都已经起飞了，不经思考，到底是哪里出问题了</p>
+    <div class="content" lang="zh-CN">
+        <h2 id="2-27-3-6"><a href="#2-27-3-6" class="headerlink" title="2.27 ~ 3.6"></a>2.27 ~ 3.6</h2><p>抛去过往的一切学习习惯，专注于一点，倒也是十分轻松，仿佛回到当初学习逆向的时光，整理过往的成堆的笔记与代码，才发现过往也是很认真的努力，一直以来都在否定过去的自己吧，因为以前真的学太慢了，感觉慢到已经是无效学习了，与我一起学习的伙伴们都已经起飞了，不经思考，到底是哪里出问题了</p>
 <p><strong>RE</strong></p>
 <ul>
 <li>安卓基础</li>
@@ -218,41 +208,40 @@
 
     </div>
 
-    <div class="about">
-        <h2>About this Post</h2>
-        <p>This post is written by P.Z, licensed under <a
-                target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0">CC BY-NC 4.0</a>.</p>
-    </div>
+    <aside class="about" aria-label="About this Post">
+        This post is written by P.Z, licensed under <a
+            target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0">CC BY-NC 4.0</a>.
+    </aside>
 </article>
 
-        <footer>
+<dialog class="image-viewer" aria-label="Image viewer">
+    <button type="button" class="viewer-close" aria-label="Close image" autofocus>×</button>
+    <div class="viewer-stage">
+        <button type="button" class="viewer-zoom" aria-label="Zoom image"></button>
+    </div>
+</dialog>
+
+<script src="/js/post-images.js"></script>
+
+
+
+        <footer lang="en">
     <div class="inner">
         <div class="links">
             
-            <div class="group">
-                <h4 class="title">Blog</h4>
-                
-                <a href="/" class="item">Home</a>
-                
-                <a href="/Friends/Friends" class="item">Friends</a>
-                
-                <a href="/About/About" class="item">About</a>
-                
-            </div>
             
-            <div class="group">
-                <h4 class="title">Me</h4>
-                
-                <a target="_blank" rel="noopener" href="https://github.com/PoZeep" class="item">GitHub</a>
-                
-                <a target="_blank" rel="noopener" href="https://space.bilibili.com/39892350" class="item">BiliBili</a>
-                
-            </div>
+            
+            <a href="/" class="item">Home</a>
+            
+            <a href="/Friends/Friends" class="item">Friends</a>
+            
+            <a href="/About/About" class="item">About</a>
+            
+            
             
         </div>
-        <span>&copy; 2026 P.Z<br >Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
+        <span>&copy; 2026 P.Z · Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
         
-            <br>
             <div class="color-scheme-toggle" role="radiogroup" aria-label="Color scheme" id="theme-color-scheme-toggle">
                 <label>
                     <input type="radio" name="color-scheme" value="light">
@@ -268,8 +257,7 @@
                 </label>
             </div>
         
-        
-        <span id="sitetime" lang="zh-CN"></span>
+        <span id="sitetime"></span>
     </div>
 </footer>
 

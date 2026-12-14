@@ -74,35 +74,25 @@
     </div>
 </nav>
 
-        <article class="post">
-    <div class="meta">
         
-        <div class="date" id="date">
-            
-            
-            
-            
-            
-            
-            <span>June</span>
-            
-            
-            
-            
-            
-            
-            
-            <span>6,</span>
-            <span>2023</span>
-        </div>
+<article class="post">
+    <header class="meta">
         
+        <time class="date" id="date" datetime="2023-06-06">
+            <svg class="facet-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <path fill="#3454c7" d="m16 14 15 8-15 8-15-8Z"/>
+    <path fill="#228ef0" d="m16 8 15 8-15 8-15-8Z"/>
+    <path fill="#7dd9ff" d="m16 2 15 8-15 8L1 10Z"/>
+    <path fill="#5c77e5" fill-opacity=".38" d="m16 18 15-8v12l-15 8Z"/>
+</svg>
 
+            June 6, 2023
+        </time>
+        
         <h1 class="title">第三届陕西省赛 REVERSE</h1>
-    </div>
+    </header>
 
-    <div class="divider"></div>
-
-    <div class="content">
+    <div class="content" lang="zh-CN">
         <h1 id="我的upx-d怎么坏了"><a href="#我的upx-d怎么坏了" class="headerlink" title="我的upx -d怎么坏了"></a>我的upx -d怎么坏了</h1><h2 id="0x00-Routine-Check-Shell"><a href="#0x00-Routine-Check-Shell" class="headerlink" title="0x00 Routine Check Shell"></a>0x00 Routine Check Shell</h2><p>upx壳，好像改了点什么，但是压缩壳只要跑起来就可以dump出来</p>
 <h2 id="0x01-Maze"><a href="#0x01-Maze" class="headerlink" title="0x01 Maze"></a>0x01 Maze</h2><p>打开主程序可以发现是迷宫题，那么直接拿到迷宫就可以走迷宫了，然而多解</p>
 <h2 id="0x02-Get-Flag"><a href="#0x02-Get-Flag" class="headerlink" title="0x02 Get Flag"></a>0x02 Get Flag</h2><p>获取迷宫发现跑出四个路径</p>
@@ -175,41 +165,40 @@
 
     </div>
 
-    <div class="about">
-        <h2>About this Post</h2>
-        <p>This post is written by P.Z, licensed under <a
-                target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0">CC BY-NC 4.0</a>.</p>
-    </div>
+    <aside class="about" aria-label="About this Post">
+        This post is written by P.Z, licensed under <a
+            target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc/4.0">CC BY-NC 4.0</a>.
+    </aside>
 </article>
 
-        <footer>
+<dialog class="image-viewer" aria-label="Image viewer">
+    <button type="button" class="viewer-close" aria-label="Close image" autofocus>×</button>
+    <div class="viewer-stage">
+        <button type="button" class="viewer-zoom" aria-label="Zoom image"></button>
+    </div>
+</dialog>
+
+<script src="/js/post-images.js"></script>
+
+
+
+        <footer lang="en">
     <div class="inner">
         <div class="links">
             
-            <div class="group">
-                <h4 class="title">Blog</h4>
-                
-                <a href="/" class="item">Home</a>
-                
-                <a href="/Friends/Friends" class="item">Friends</a>
-                
-                <a href="/About/About" class="item">About</a>
-                
-            </div>
             
-            <div class="group">
-                <h4 class="title">Me</h4>
-                
-                <a target="_blank" rel="noopener" href="https://github.com/PoZeep" class="item">GitHub</a>
-                
-                <a target="_blank" rel="noopener" href="https://space.bilibili.com/39892350" class="item">BiliBili</a>
-                
-            </div>
+            
+            <a href="/" class="item">Home</a>
+            
+            <a href="/Friends/Friends" class="item">Friends</a>
+            
+            <a href="/About/About" class="item">About</a>
+            
+            
             
         </div>
-        <span>&copy; 2026 P.Z<br >Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
+        <span>&copy; 2026 P.Z · Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a></span>
         
-            <br>
             <div class="color-scheme-toggle" role="radiogroup" aria-label="Color scheme" id="theme-color-scheme-toggle">
                 <label>
                     <input type="radio" name="color-scheme" value="light">
@@ -225,8 +214,7 @@
                 </label>
             </div>
         
-        
-        <span id="sitetime" lang="zh-CN"></span>
+        <span id="sitetime"></span>
     </div>
 </footer>
 
