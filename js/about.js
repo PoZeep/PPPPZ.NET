@@ -22,34 +22,8 @@
         list.after(toggle);
     }
 
-    const link = document.querySelector('[data-wechat-url]');
-    const panel = document.getElementById('wechat');
-    if (!link || !panel) return;
-    const url = link.dataset.wechatUrl;
-
-    // WeChat can open the public profile directly. Other browsers keep the QR link.
-    if (/MicroMessenger/i.test(navigator.userAgent)) {
-        link.href = url;
-        link.removeAttribute('aria-controls');
-    }
-
-    if (!navigator.clipboard?.writeText) return;
-    const actions = panel.querySelector('.wechat-actions');
-    const status = panel.querySelector('.wechat-status');
-    const name = panel.querySelector('strong').textContent;
-    let timer;
-    actions.hidden = false;
-    for (const button of actions.querySelectorAll('button')) {
-        button.addEventListener('click', async () => {
-            clearTimeout(timer);
-            const copyUrl = button.dataset.copy === 'url';
-            try {
-                await navigator.clipboard.writeText(copyUrl ? url : name);
-                status.textContent = copyUrl ? 'Link copied. Open it in WeChat.' : 'Name copied.';
-            } catch {
-                status.textContent = copyUrl ? url : 'Select the account name to copy it.';
-            }
-            timer = setTimeout(() => { status.textContent = ''; }, 5000);
-        });
+    const wechat = document.querySelector('[data-wechat-home]');
+    if (wechat && /MicroMessenger/i.test(navigator.userAgent)) {
+        wechat.href = wechat.dataset.wechatHome;
     }
 })();

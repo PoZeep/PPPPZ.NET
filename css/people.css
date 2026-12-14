@@ -61,6 +61,8 @@
     height: 16px;
     margin-left: auto;
     background: var(--grey);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
@@ -520,91 +522,28 @@
 
 .contact-list {
     display: grid;
-    gap: 12px;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
     font-size: 17px;
     font-weight: 600;
 }
 
 .contact-list .people-link {
-    padding: 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    height: 100%;
+    padding: 16px 18px;
     gap: 12px;
 }
 
-.contact-list a[href="#wechat"]::after {
-    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+.contact-list .people-link::after {
+    grid-area: 1 / 2;
+    width: 14px;
+    height: 14px;
 }
 
-.wechat-panel {
-    display: none;
-    position: relative;
-    margin-top: 12px;
-    scroll-margin-top: min(220px, 40vh);
-    padding: 20px 52px 20px 24px;
-    gap: 24px;
-    align-items: center;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    background: var(--card-bg);
-    line-height: 1.6;
-}
-
-.wechat-panel:target {
-    display: flex;
-}
-
-.wechat-panel img {
-    width: 172px;
-    height: 172px;
-    border-radius: 8px;
-}
-
-.wechat-panel > div {
-    min-width: 0;
-}
-
-.wechat-panel strong {
-    font-size: 20px;
-}
-
-.wechat-panel strong, .wechat-status {
-    -webkit-user-select: all;
-    user-select: all;
-}
-
-.wechat-panel p {
-    margin-top: 4px;
-    font-size: 15px;
-    color: var(--black-4);
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-}
-
-.wechat-actions button {
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: 15px;
-    color: var(--link);
-    cursor: pointer;
-    padding: 0;
-    min-height: 44px;
-}
-
-.wechat-actions button + button {
-    margin-left: 16px;
-}
-
-.wechat-panel a {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    font-size: 22px;
-    text-align: center;
-    width: 44px;
-    line-height: 44px;
-    color: var(--black-4);
-    text-decoration: none;
+.contact-label {
+    grid-column: 1 / -1;
 }
 
 .contact-icon {
@@ -613,9 +552,39 @@
     background: currentColor;
 }
 
-.contact-icon, .people-link::after {
+.contact-icon.github {
+    --icon: url(/theme-img/github-mark-dark.png);
+}
+
+.contact-icon.bilibili {
+    --icon: url(/theme-img/patreon-logo-black.png);
+}
+
+.contact-icon.github, .contact-icon.bilibili {
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
+}
+
+/* Xiaohongshu wordmark from Simple Icons, v16.37.0. */
+.contact-icon.xiaohongshu {
+    border-radius: 7px;
+}
+
+.contact-icon.xiaohongshu::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--card-bg);
+    -webkit-mask: url(/theme-img/xiaohongshu.svg) center / 90% no-repeat;
+    mask: url(/theme-img/xiaohongshu.svg) center / 90% no-repeat;
+}
+
+.contact-list small {
+    display: block;
+    margin-top: 3px;
+    color: var(--black-4);
+    font-size: 14px;
+    font-weight: 400;
 }
 
 @media (max-width: 760px) {
@@ -646,7 +615,7 @@
         height: 52px;
     }
 
-    .friend-info, .contact-list {
+    .friend-info {
         font-size: 17px;
     }
 
@@ -655,29 +624,15 @@
     }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 560px) {
     .contact-list .people-link {
-        gap: 8px;
-        padding: 14px 12px;
+        gap: 10px;
+        padding: 14px;
         font-size: 16px;
     }
 
-    .contact-list svg, .contact-list .contact-icon {
-        width: 22px;
-        height: 22px;
-    }
-
-    .contact-list .people-link::after {
-        width: 14px;
-        height: 14px;
-    }
-
-    .wechat-panel {
-        flex-direction: column;
-        padding: 20px 16px 12px;
-        text-align: center;
-        gap: 12px;
-        scroll-margin-top: clamp(0px, 100vh - 560px, 260px);
+    .contact-list small {
+        font-size: clamp(12px, 3.5vw, 14px);
     }
 }
 

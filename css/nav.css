@@ -80,11 +80,11 @@ nav .nav-item-github, nav .nav-item-patreon {
     mask: var(--icon) center / 24px no-repeat;
 }
 
-.nav-item-github, .contact-icon.github {
+.nav-item-github {
     --icon: url(/theme-img/github-mark-dark.png);
 }
 
-.nav-item-patreon, .contact-icon.bilibili {
+.nav-item-patreon {
     --icon: url(/theme-img/patreon-logo-black.png);
 }
 
