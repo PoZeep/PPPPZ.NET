@@ -194,7 +194,7 @@
     box-sizing: border-box;
 }
 
-.post:not(.directory) > .content img {
+.post > .content img {
     display: block;
     width: auto;
     height: auto;
@@ -219,7 +219,7 @@
     cursor: zoom-in;
 }
 
-.post:not(.directory) .image-trigger img {
+.post > .content .image-trigger img {
     margin: 0;
 }
 
@@ -256,22 +256,50 @@
     }
 }
 
-/* The directory pages share the post template but have their own card layouts. */
-.post.directory {
-    max-width: 980px;
-}
-
-.directory .post-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.directory .card-grid {
-    padding: 0;
-}
-
-.directory .post-list, .directory .card-grid, .post .hbe {
+.post .hbe {
     line-height: normal;
     letter-spacing: normal;
+}
+
+.collection > .content > ul:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.collection > .content > ul:first-child li {
+    margin: 0;
+    font-size: 15px;
+}
+
+.collection > .content > ul:first-child a[href] {
+    display: block;
+    padding: 3px 12px;
+    border-radius: 10px;
+    background: var(--border-color);
+    text-decoration: none;
+}
+
+.collection > .content > ul:first-child a:hover {
+    background: var(--white-1);
+    text-decoration: underline;
+}
+
+.collection > .content > h2 + p > em:only-child {
+    color: var(--black-4);
+    font-size: 15px;
+    font-style: normal;
+}
+
+.collection > .content > h2 + p:has(> em:only-child > a) {
+    text-wrap: balance;
+}
+
+.collection > .content > h2 + p > em:only-child > a {
+    display: inline-block;
+    max-width: 100%;
 }
 
 .post .missing-post, .post .missing-post .title {
@@ -286,17 +314,6 @@
     color: var(--black-4);
     font-size: .8em;
     font-weight: 400;
-}
-
-.post-list-item .missing-post {
-    position: relative;
-}
-
-.post-list-item .missing-post::after {
-    position: absolute;
-    bottom: 32px;
-    right: 24px;
-    font-size: 13px;
 }
 
 /* The full-size image scrolls inside the dialog, never on the article. */
